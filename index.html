@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Focus Academia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #c8102e;
+      --red-bright: #e8192e;
+      --red-dark: #8b0b1f;
+      --black: #0a0a0a;
+      --black-mid: #111111;
+      --black-card: #161616;
+      --black-border: #222222;
+      --white: #f5f5f5;
+      --gray: #888888;
+      --gray-light: #aaaaaa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      z-index: 100;
+      padding: 20px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, padding .4s;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 60px;
+      border-bottom: 1px solid var(--black-border);
+    }
+    .nav-logo img { height: 52px; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--gray-light); font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem; letter-spacing: .18em; text-transform: uppercase;
+      text-decoration: none; transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--red-bright); }
+    .nav-cta {
+      background: var(--red); color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+      padding: 10px 26px; border: none; cursor: pointer;
+      transition: background .25s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--red-bright); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,0) 50%, var(--black) 100%),
+        linear-gradient(135deg, rgba(200,16,46,.12) 0%, transparent 60%);
+    }
+    /* Animated grid lines */
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,16,46,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,16,46,.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+      animation: gridPan 20s linear infinite;
+    }
+    @keyframes gridPan {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(80px); }
+    }
+    /* Red spotlight */
+    .hero-spotlight {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,16,46,.18) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: translate(-50%,-50%) scale(1); opacity:.8; }
+      50% { transform: translate(-50%,-50%) scale(1.15); opacity:1; }
+    }
+    /* Image placeholder */
+    .hero-img-box {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .hero-img-slot {
+      width: 340px; height: 520px;
+      border: 1px solid rgba(200,16,46,.25);
+      background: rgba(22,22,22,.5);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; opacity: .45;
+      position: relative; top: 20px;
+    }
+    .hero-img-slot svg { width: 48px; height: 48px; fill: var(--red); opacity: .5; }
+    .hero-img-slot span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem; letter-spacing: .2em; color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; letter-spacing: .35em;
+      color: var(--red); text-transform: uppercase;
+      margin-inline: auto;
+      margin-bottom: 20px;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp .8s .3s forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 12vw, 160px);
+      line-height: .92; letter-spacing: .02em;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp .9s .5s forwards;
+    }
+    .hero-title span { color: var(--red); }
+    .hero-sub {
+      margin-top: 24px;
+      margin-inline: auto;
+      font-size: 1rem; font-weight: 300;
+      color: var(--gray-light); letter-spacing: .06em;
+      max-width: 480px; line-height: 1.7;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp .8s .75s forwards;
+    }
+    .hero-actions {
+      margin-top: 44px; display: flex; gap: 16px; justify-content: center;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp .8s .95s forwards;
+    }
+    .btn-primary {
+      background: var(--red); color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .2em; text-transform: uppercase;
+      padding: 16px 40px; border: none; cursor: pointer;
+      transition: background .25s, transform .2s, box-shadow .25s;
+    }
+    .btn-primary:hover {
+      background: var(--red-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(200,16,46,.35);
+    }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .2em; text-transform: uppercase;
+      padding: 16px 40px; border: 1px solid rgba(255,255,255,.2); cursor: pointer;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+    .hero-stats {
+      position: absolute; bottom: 60px; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 80px;
+      z-index: 2;
+      opacity: 0; animation: fadeUp .8s 1.2s forwards;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; color: var(--red); line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem; letter-spacing: .2em;
+      color: var(--gray); text-transform: uppercase;
+      margin-top: 4px;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 140px 60px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; max-width: 1300px; margin: 0 auto;
+    }
+    .about-img-area {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%; aspect-ratio: 4/5;
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 14px;
+      position: relative; overflow: hidden;
+    }
+    .about-img-main::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(200,16,46,.08) 0%, transparent 70%);
+    }
+    .about-img-main svg { width: 52px; height: 52px; fill: var(--red); opacity:.4; z-index:1; }
+    .about-img-main span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem; letter-spacing: .2em; color: var(--gray);
+      text-transform: uppercase; z-index:1;
+    }
+    .about-img-float {
+      position: absolute; bottom: -30px; right: -30px;
+      width: 48%; aspect-ratio: 1/1;
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 10px;
+    }
+    .about-img-float svg { width: 36px; height: 36px; fill: var(--red); opacity:.4; }
+    .about-img-float span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .65rem; letter-spacing: .15em; color: var(--gray); text-transform: uppercase;
+    }
+    .red-accent-line {
+      width: 56px; height: 3px; background: var(--red); margin-bottom: 20px;
+    }
+    .section-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; letter-spacing: .3em;
+      color: var(--red); text-transform: uppercase; margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 5vw, 68px);
+      line-height: 1; letter-spacing: .02em; margin-bottom: 28px;
+    }
+    .section-title span { color: var(--red); }
+    .about-text {
+      color: var(--gray-light); font-size: 1rem;
+      line-height: 1.85; margin-bottom: 24px;
+    }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+    .feature-list li {
+      display: flex; align-items: center; gap: 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; letter-spacing: .06em;
+    }
+    .feature-list li::before {
+      content: '';
+      display: block; width: 24px; height: 2px;
+      background: var(--red); flex-shrink: 0;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 120px 60px;
+      background: var(--black-mid);
+      position: relative; overflow: hidden;
+    }
+    #services::before {
+      content: 'SERVIÇOS';
+      position: absolute; top: -20px; left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 200px; color: rgba(200,16,46,.035);
+      white-space: nowrap; pointer-events: none;
+      letter-spacing: .05em;
+    }
+    .services-header { text-align: center; margin-bottom: 72px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px; max-width: 1300px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--black-card);
+      padding: 52px 40px;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 3px;
+      background: var(--red);
+      transition: width .4s ease;
+    }
+    .service-card:hover::after { width: 100%; }
+    .service-card:hover { background: #1a1a1a; }
+    .service-icon {
+      width: 52px; height: 52px; margin-bottom: 28px;
+      color: var(--red);
+    }
+    .service-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; letter-spacing: .06em;
+      margin-bottom: 14px;
+    }
+    .service-card p {
+      color: var(--gray); font-size: .9rem;
+      line-height: 1.75; font-weight: 300;
+    }
+    .service-img-slot {
+      width: 100%; height: 200px; margin-top: 28px;
+      background: rgba(22,22,22,.8);
+      border: 1px solid var(--black-border);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 8px;
+    }
+    .service-img-slot svg { width: 30px; height: 30px; fill: var(--gray); opacity:.35; }
+    .service-img-slot span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .65rem; letter-spacing: .18em; color: var(--gray);
+      opacity: .5; text-transform: uppercase;
+    }
+
+    /* ── SCHEDULE ── */
+    #schedule {
+      padding: 120px 60px;
+      max-width: 1400px; margin: 0 auto;
+    }
+    .schedule-header { text-align: center; margin-bottom: 60px; }
+    .schedule-wrapper { overflow-x: auto; }
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+    .schedule-table thead th {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem; letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      padding: 14px 10px;
+      border-bottom: 2px solid var(--red);
+      text-align: center;
+    }
+    .schedule-table thead th:first-child {
+      text-align: right; color: var(--gray);
+    }
+    .schedule-table td {
+      border: 1px solid rgba(255,255,255,.04);
+      vertical-align: top;
+      padding: 0;
+    }
+    .time-cell {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; letter-spacing: .12em;
+      color: var(--gray); text-align: right;
+      padding: 10px 14px 10px 0;
+      white-space: nowrap;
+      border-right: 2px solid var(--black-border) !important;
+    }
+    .class-block {
+      margin: 4px;
+      padding: 8px 10px;
+      border-radius: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem; letter-spacing: .06em;
+      line-height: 1.3;
+      position: relative; overflow: hidden;
+    }
+    .class-block::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    }
+    .class-block .cname { font-weight: 600; display: block; }
+    .class-block .cdur { font-size: .68rem; color: inherit; opacity: .7; }
+    /* Colors per class type */
+    .cb-muay   { background: rgba(200,16,46,.18);  color: #ff6b7a; } .cb-muay::before   { background: var(--red); }
+    .cb-yoga   { background: rgba(80,160,120,.15); color: #7ddcb0; } .cb-yoga::before   { background: #4ca87a; }
+    .cb-fit    { background: rgba(220,160,20,.15); color: #f0c84a; } .cb-fit::before    { background: #c8a020; }
+    .cb-boxe   { background: rgba(200,80,16,.18);  color: #ff9a6b; } .cb-boxe::before   { background: #c85010; }
+    .cb-cross  { background: rgba(80,140,220,.15); color: #7ab8f5; } .cb-cross::before  { background: #4a80c8; }
+    .cb-pilat  { background: rgba(160,80,200,.15); color: #c87af5; } .cb-pilat::before  { background: #9040c8; }
+    .cb-funcio { background: rgba(220,40,100,.15); color: #f07ab0; } .cb-funcio::before { background: #c02860; }
+    .cb-zumba  { background: rgba(20,180,180,.15); color: #50e0e0; } .cb-zumba::before  { background: #10a8a8; }
+    .empty-cell { height: 44px; }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 120px 60px;
+      background: var(--black-mid);
+      position: relative; overflow: hidden;
+    }
+    #contact::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+    }
+    .contact-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: start;
+    }
+    .contact-info .big-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 80px);
+      line-height: 1; margin-bottom: 28px;
+    }
+    .contact-info p {
+      color: var(--gray-light); font-size: .95rem; line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .contact-detail {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-detail svg { width: 18px; height: 18px; fill: var(--red); flex-shrink:0; }
+    .contact-detail span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .06em; color: var(--gray-light);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; letter-spacing: .22em;
+      color: var(--gray); text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: .9rem; font-weight: 300;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color .25s;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--red); }
+    .form-group select option { background: var(--black-card); }
+    .form-submit {
+      background: var(--red); color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; letter-spacing: .25em; text-transform: uppercase;
+      padding: 18px 36px; border: none; cursor: pointer;
+      align-self: flex-start;
+      transition: background .25s, transform .2s, box-shadow .25s;
+    }
+    .form-submit:hover {
+      background: var(--red-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(200,16,46,.35);
+    }
+    .form-success {
+      display: none; align-items: center; gap: 14px;
+      background: rgba(200,16,46,.1);
+      border: 1px solid rgba(200,16,46,.3);
+      padding: 16px 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .08em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--black-border);
+      padding: 60px 60px 36px;
+    }
+    .footer-inner {
+      max-width: 1300px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+      margin-bottom: 52px;
+    }
+    .footer-brand img { height: 48px; margin-bottom: 20px; }
+    .footer-brand p {
+      color: var(--gray); font-size: .88rem;
+      line-height: 1.8; max-width: 280px;
+    }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; letter-spacing: .25em;
+      color: var(--red); text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a {
+      color: var(--gray); font-size: .88rem;
+      text-decoration: none; transition: color .25s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .social-links { display: flex; gap: 12px; margin-top: 28px; }
+    .social-link {
+      width: 40px; height: 40px;
+      border: 1px solid var(--black-border);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color .25s, background .25s;
+    }
+    .social-link:hover { border-color: var(--red); background: rgba(200,16,46,.1); }
+    .social-link svg { width: 16px; height: 16px; fill: var(--gray-light); }
+    .footer-bottom {
+      max-width: 1300px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid var(--black-border);
+    }
+    .footer-bottom p {
+      color: var(--gray); font-size: .8rem; letter-spacing: .06em;
+    }
+    .footer-bottom span { color: var(--red); }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0; transform: translateX(-36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0; transform: translateX(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── DIVIDER ── */
+    .red-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      #about { grid-template-columns: 1fr; padding: 80px 40px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 720px) {
+      nav { padding: 16px 24px; }
+      nav.scrolled { padding: 12px 24px; }
+      .nav-links { display: none; }
+      #about, #services, #schedule, #contact { padding: 80px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; padding: 0; }
+      footer { padding: 48px 24px 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .hero-stats { gap: 36px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <img src="/mnt/user-data/uploads/1774547064848_image.png" alt="Focus Academia" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#services">Serviços</a></li>
+      <li><a href="#schedule">Horários</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Matricule-se</button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-spotlight"></div>
+    <div class="hero-img-box">
+      <div class="hero-img-slot">
+        <svg viewBox="0 0 24 24"><path d="M21 6.5c0-2.5-2-4.5-4.5-4.5C15 2 13.5 2.8 12.7 4 11.9 2.8 10.4 2 8.9 2 6.4 2 4.4 4 4.4 6.5c0 .5.1 1 .3 1.5H2v4h1v9h18v-9h1V8h-2.7c.2-.5.3-1 .3-1.5zM16.5 4c1.4 0 2.5 1.1 2.5 2.5 0 .6-.2 1.1-.5 1.5H14V6.5C14 5.1 15.1 4 16.5 4zM7.5 6.5C7.5 5.1 8.6 4 10 4c1.4 0 2.5 1.1 2.5 2.5V8H7c-.3-.4-.5-.9-.5-1.5zM11 19H5v-7h6v7zm8 0h-6v-7h6v7z"/></svg>
+        <span>Foto principal</span>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Indaiatuba • SP</div>
+      <h1 class="hero-title">SUPERE<br/>SEUS <span>LIMITES</span></h1>
+      <p class="hero-sub">Treine com propósito. Evolua com consistência. Transforme seu corpo e sua mente na academia que leva seu resultado a sério.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Quero me matricular</button>
+        <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Ver modalidades</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" data-target="1200">0</div>
+        <div class="stat-label">Alunos ativos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="12">0</div>
+        <div class="stat-label">Modalidades</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="8">0</div>
+        <div class="stat-label">Anos de história</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="20">0</div>
+        <div class="stat-label">Profissionais</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="red-divider"></div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="about-img-area reveal-left">
+      <div class="about-img-main">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        <span>Foto da academia</span>
+      </div>
+      <div class="about-img-float">
+        <svg viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>
+        <span>Equipe</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-tag">Sobre nós</div>
+      <h2 class="section-title">MAIS QUE UMA <span>ACADEMIA</span></h2>
+      <p class="about-text">A Focus Academia nasceu da paixão pelo movimento e pela transformação humana. Há mais de 8 anos, formamos atletas, mudamos vidas e construímos uma comunidade forte e unida aqui em Indaiatuba.</p>
+      <p class="about-text">Nossa estrutura conta com equipamentos de última geração, profissionais certificados e uma atmosfera que te fará querer superar cada treino.</p>
+      <ul class="feature-list">
+        <li>Equipamentos modernos e em perfeito estado</li>
+        <li>Profissionais certificados e especializados</li>
+        <li>Acompanhamento personalizado do seu progresso</li>
+        <li>Turmas reduzidas para maior atenção</li>
+        <li>Ambiente seguro, limpo e climatizado</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="red-divider"></div>
+
+  <!-- ── SERVICES ── -->
+  <section id="services">
+    <div class="services-header reveal">
+      <div class="section-tag">O que oferecemos</div>
+      <h2 class="section-title">NOSSAS <span>MODALIDADES</span></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>
+        <h3>Muay Thai</h3>
+        <p>Arte marcial tailandesa que desenvolve força, resistência, coordenação e autodefesa. Turmas para iniciantes e avançados.</p>
+        <div class="service-img-slot">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Adicionar imagem</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm3.5-7.5h-2.25v-2.25c0-.41-.34-.75-.75-.75s-.75.34-.75.75v2.25H9.5c-.41 0-.75.34-.75.75s.34.75.75.75h2.25v2.25c0 .41.34.75.75.75s.75-.34.75-.75V13h2.25c.41 0 .75-.34.75-.75s-.34-.75-.75-.75z"/></svg>
+        <h3>Yoga</h3>
+        <p>Equilíbrio entre corpo e mente. Flexibilidade, meditação e bem-estar para todos os níveis, do iniciante ao avançado.</p>
+        <div class="service-img-slot">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Adicionar imagem</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+        <h3>Fit Dance</h3>
+        <p>Dança fitness que combina ritmo, alegria e cardio intenso. Uma aula que não parece treino — mas queima muito!</p>
+        <div class="service-img-slot">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Adicionar imagem</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.3s">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>
+        <h3>Boxe</h3>
+        <p>Potência, agilidade e técnica. O boxe é uma das melhores formas de conditioning e autoconfiança. Para homens e mulheres.</p>
+        <div class="service-img-slot">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Adicionar imagem</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.4s">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>
+        <h3>Crossfit</h3>
+        <p>Treinos funcionais de alta intensidade que desenvolvem força, resistência e condicionamento físico geral. Box equipado.</p>
+        <div class="service-img-slot">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Adicionar imagem</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.5s">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>
+        <h3>Pilates</h3>
+        <p>Fortalecimento do core, postura e reabilitação. Aulas com aparelhos e no solo. Indicado para todas as idades e condições.</p>
+        <div class="service-img-slot">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Adicionar imagem</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="red-divider"></div>
+
+  <!-- ── SCHEDULE ── -->
+  <section id="schedule">
+    <div class="schedule-header reveal">
+      <div class="section-tag">Grade de aulas</div>
+      <h2 class="section-title">CALENDÁRIO <span>SEMANAL</span></h2>
+      <p style="color:var(--gray);font-size:.9rem;margin-top:12px;">Horários de segunda a sexta — 06h às 22h</p>
+    </div>
+    <div class="schedule-wrapper reveal">
+      <table class="schedule-table" id="scheduleTable"></table>
+    </div>
+  </section>
+
+  <div class="red-divider"></div>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="reveal-left">
+        <div class="section-tag">Fale conosco</div>
+        <div class="big-text">VAMOS <span style="color:var(--red)">COMEÇAR?</span></div>
+        <p>Dê o primeiro passo. Preencha o formulário e nossa equipe entrará em contato para apresentar nossos planos e tirar todas as suas dúvidas.</p>
+        <div class="contact-detail">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>Rua Exemplo, 123 — Indaiatuba, SP</span>
+        </div>
+        <div class="contact-detail">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>(19) 99999-0000</span>
+        </div>
+        <div class="contact-detail">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>contato@focusacademia.com.br</span>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome</label>
+              <input type="text" placeholder="Seu nome completo" required />
+            </div>
+            <div class="form-group">
+              <label>Telefone</label>
+              <input type="tel" placeholder="(19) 00000-0000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="seu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>Modalidade de interesse</label>
+            <select>
+              <option value="" disabled selected>Selecione uma modalidade</option>
+              <option>Muay Thai</option>
+              <option>Yoga</option>
+              <option>Fit Dance</option>
+              <option>Boxe</option>
+              <option>Crossfit</option>
+              <option>Pilates</option>
+              <option>Funcional</option>
+              <option>Zumba</option>
+              <option>Musculação</option>
+              <option>Outra / Não sei ainda</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea rows="4" placeholder="Deixe uma mensagem ou dúvida..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar mensagem</button>
+          <div class="form-success" id="formSuccess">
+            <svg style="width:20px;height:20px;fill:var(--red);flex-shrink:0" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            Mensagem enviada! Entraremos em contato em breve.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/mnt/user-data/uploads/1774547064848_image.png" alt="Focus Academia" />
+        <p>Transformando vidas através do movimento. Venha fazer parte da família Focus e descubra o seu melhor.</p>
+        <div class="social-links">
+          <!-- Instagram -->
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <!-- WhatsApp -->
+          <a href="#" class="social-link" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </a>
+          <!-- TikTok -->
+          <a href="#" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#about">Sobre nós</a></li>
+          <li><a href="#services">Modalidades</a></li>
+          <li><a href="#schedule">Horários</a></li>
+          <li><a href="#contact">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Modalidades</h4>
+        <ul>
+          <li><a href="#services">Muay Thai</a></li>
+          <li><a href="#services">Yoga</a></li>
+          <li><a href="#services">Fit Dance</a></li>
+          <li><a href="#services">Boxe</a></li>
+          <li><a href="#services">Crossfit</a></li>
+          <li><a href="#services">Pilates</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horário de funcionamento</h4>
+        <ul>
+          <li><a href="#">Seg – Sex: 06h – 22h</a></li>
+          <li><a href="#">Sábado: 08h – 16h</a></li>
+          <li><a href="#">Domingo: Fechado</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Focus Academia</span>. Todos os direitos reservados.</p>
+      <p>Feito com <span>♥</span> em Indaiatuba, SP</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── NAV SCROLL ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── REVEAL ON SCROLL ──
+    const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── COUNT-UP STATS ──
+    function countUp(el, target, suffix='') {
+      let start = 0;
+      const duration = 2000;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) { start = target; clearInterval(timer); }
+        el.textContent = Math.floor(start) + suffix;
+      }, 16);
+    }
+    const statsObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          document.querySelectorAll('[data-target]').forEach(el => {
+            countUp(el, parseInt(el.dataset.target), el.dataset.target >= 1000 ? '+' : '+');
+          });
+          statsObs.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    const heroStats = document.querySelector('.hero-stats');
+    if (heroStats) statsObs.observe(heroStats);
+
+    // ── SCHEDULE TABLE ──
+    const days = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
+    const hours = [];
+    for (let h = 6; h <= 22; h++) hours.push(`${String(h).padStart(2,'0')}:00`);
+
+    // class definitions: type, name, duration label
+    const classes = [
+      { type:'muay',   name:'Muay Thai',   dur:'60min' },
+      { type:'yoga',   name:'Yoga',         dur:'60min' },
+      { type:'fit',    name:'Fit Dance',    dur:'45min' },
+      { type:'boxe',   name:'Boxe',         dur:'60min' },
+      { type:'cross',  name:'Crossfit',     dur:'60min' },
+      { type:'pilat',  name:'Pilates',      dur:'50min' },
+      { type:'funcio', name:'Funcional',    dur:'45min' },
+      { type:'zumba',  name:'Zumba',        dur:'45min' },
+    ];
+
+    // Seeded schedule: fixed random but realistic
+    const schedule = {
+      0: { // Segunda
+        '06:00': classes[4], '07:00': classes[0], '08:00': classes[1],
+        '09:00': classes[5], '12:00': classes[6], '17:00': classes[2],
+        '18:00': classes[0], '19:00': classes[3], '20:00': classes[7],
+      },
+      1: { // Terça
+        '06:00': classes[6], '07:00': classes[1], '09:00': classes[4],
+        '10:00': classes[5], '12:00': classes[3], '17:00': classes[0],
+        '18:00': classes[7], '19:00': classes[2], '20:00': classes[4],
+      },
+      2: { // Quarta
+        '06:00': classes[0], '07:00': classes[4], '08:00': classes[2],
+        '09:00': classes[1], '12:00': classes[6], '17:00': classes[5],
+        '18:00': classes[3], '19:00': classes[0], '20:00': classes[7],
+      },
+      3: { // Quinta
+        '06:00': classes[4], '07:00': classes[3], '09:00': classes[5],
+        '10:00': classes[1], '12:00': classes[0], '17:00': classes[2],
+        '18:00': classes[6], '19:00': classes[4], '20:00': classes[3],
+      },
+      4: { // Sexta
+        '06:00': classes[1], '07:00': classes[0], '08:00': classes[6],
+        '09:00': classes[4], '12:00': classes[2], '17:00': classes[3],
+        '18:00': classes[7], '19:00': classes[5], '20:00': classes[0],
+      },
+    };
+
+    const table = document.getElementById('scheduleTable');
+    // thead
+    const thead = document.createElement('thead');
+    const hRow = document.createElement('tr');
+    const thTime = document.createElement('th');
+    thTime.textContent = 'Horário';
+    hRow.appendChild(thTime);
+    days.forEach(d => {
+      const th = document.createElement('th');
+      th.textContent = d;
+      hRow.appendChild(th);
+    });
+    thead.appendChild(hRow);
+    table.appendChild(thead);
+
+    // tbody
+    const tbody = document.createElement('tbody');
+    hours.forEach(hour => {
+      const tr = document.createElement('tr');
+      const tdTime = document.createElement('td');
+      tdTime.className = 'time-cell';
+      tdTime.textContent = hour;
+      tr.appendChild(tdTime);
+      for (let d = 0; d < 5; d++) {
+        const td = document.createElement('td');
+        const cls = schedule[d][hour];
+        if (cls) {
+          const block = document.createElement('div');
+          block.className = `class-block cb-${cls.type}`;
+          block.innerHTML = `<span class="cname">${cls.name}</span><span class="cdur">${cls.dur}</span>`;
+          td.appendChild(block);
+        } else {
+          td.innerHTML = '<div class="empty-cell"></div>';
+        }
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+
+    // ── CONTACT FORM ──
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.form-submit');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.style.display = 'none';
+        const success = document.getElementById('formSuccess');
+        success.style.display = 'flex';
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
